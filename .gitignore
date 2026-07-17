@@ -1,0 +1,7 @@
+# ホワイトリスト方式: 全除外し、別PCでも使える資源だけを管理対象にする
+/*
+!/.gitignore
+!/CLAUDE.md
+!/settings.json
+!/skills/
+!/agents/
