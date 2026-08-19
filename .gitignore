@@ -1,6 +1,7 @@
 # ホワイトリスト方式: 全除外し、別PCでも使える資源だけを管理対象にする
 /*
 !/.gitignore
+!/.gitattributes
 !/CLAUDE.md
 !/settings.json
 !/skills/
