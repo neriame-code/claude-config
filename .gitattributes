@@ -1,3 +1,4 @@
+* text=auto eol=lf
 # シェルスクリプトはLFで取り出す。CRLFになると行末のCRが変数値や引数に
 # 混入し、Git Bash上でも実行が壊れるため。
 *.sh text eol=lf
