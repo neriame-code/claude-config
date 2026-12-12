@@ -44,7 +44,7 @@ git -C C:\dev\Crabundance-release status --short --branch
 
 ```powershell
 git -C C:\dev\Crabundance status --short --branch
-git -C C:\dev\Crabundance merge release -m "release を取り込む" -m "Co-Authored-By: <その時点の帰属行>"
+git -C C:\dev\Crabundance merge release -m "release を取り込む"
 ```
 
 - マージメッセージは `release を取り込む` で固定（既存の履歴に合わせる）。
