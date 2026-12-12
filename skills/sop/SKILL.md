@@ -1,6 +1,7 @@
 ---
 name: sop
-description: 直前に行った作業や、ユーザーが説明する手順を、再利用可能なSOP(標準作業手順書)に整理する。「手順化して」「SOPにして」「次もできるように残して」といった依頼で発動する。繰り返し行う作業の暗黙知を、検証ポイント付きの番号手順に落とす。
+description: 直前の作業やユーザーが説明する手順を、検証ポイント付きの番号手順（SOP）に整理する。/sop で起動する。
+disable-model-invocation: true
 ---
 
 # SOP 作成
@@ -22,7 +23,15 @@ description: 直前に行った作業や、ユーザーが説明する手順を�
 
 ### 3. 文書化する
 
+書式は全体 CLAUDE.md の「Markdown 文書の書式（OKF）」に従う。
+
 ```markdown
+---
+type: Playbook
+title: <作業名>
+description: <どんなときにこの手順を開くかが分かる1文>
+---
+
 # <作業名>
 
 ## 目的
@@ -42,7 +51,9 @@ description: 直前に行った作業や、ユーザーが説明する手順を�
 
 ### 4. 保存先を選ぶ
 
-- 人間(ユーザー)が実行する手順 → プロジェクトの docs/ または指定の場所
+- 人間(ユーザー)が実行する手順 → プロジェクトの docs/ または指定の場所。
+  文書ディレクトリに置いたら、その index.md を更新する
+  (本文は `node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <文書ディレクトリ> --print-index` の出力を使う)
 - Claude が繰り返し実行する手順 → スキル化を提案する
   (汎用なら `~/.claude/skills/`、プロジェクト固有なら `.claude/skills/`)
 
