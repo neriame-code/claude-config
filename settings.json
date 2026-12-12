@@ -1,5 +1,45 @@
 {
-  "model": "claude-fable-5[1m]",
-  "effortLevel": "xhigh",
-  "cleanupPeriodDays": 3650
+  "cleanupPeriodDays": 3650,
+  "env": {
+    "CLAUDE_CODE_COZY_TEAPOT": "relaxed"
+  },
+  "model": "opus",
+  "language": "japanese",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\09nis\\.claude\\hooks\\deny-shell-read.ps1"
+            ],
+            "timeout": 10,
+            "statusMessage": "shell read check"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash C:/Users/09nis/.claude/hooks/statusline.sh"
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  }
 }
