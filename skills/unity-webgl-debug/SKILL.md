@@ -1,6 +1,6 @@
 ---
 name: unity-webgl-debug
-description: UnityRoom/WebGLビルド固有の問題調査ワークフロー。「エディタでは動くのにWebGL/UnityRoomで動かない」「ビルドしたら値がNaNになる・おかしい」「UnityRoomでセーブが効かない」といった報告で発動する。DevToolsからのセーブデータ確認・書き換え手順を含む。
+description: UnityRoom/WebGL ビルド固有の問題調査。「エディタでは動くのに WebGL で動かない」「ビルドすると値が NaN」「UnityRoom でセーブが効かない」で発動する。DevTools からのセーブデータ確認手順を含む。
 ---
 
 # Unity WebGL Debug

@@ -1,6 +1,6 @@
 ---
 name: unity-refactor
-description: Unity特有の制約を踏まえた安全なリファクタリング・実装変更。SerializeFieldのリネーム、クラス・ファイルの移動や改名、メソッド名変更などで、シーン・プレハブのシリアライズ参照やUnityEventの配線を壊さないための調査と手順。Unityプロジェクトで「リネームして」「整理して」「リファクタリングして」と依頼されたときに発動する。
+description: Unity のリネーム・移動・整理を、シーン・プレハブのシリアライズ参照や UnityEvent の配線を壊さずに行う。Unity で「リネームして」「整理して」「リファクタリングして」で発動する。
 ---
 
 # Unity Refactor

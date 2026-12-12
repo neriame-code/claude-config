@@ -1,6 +1,6 @@
 ---
 name: unity-annotate
-description: SerializeFieldが付いたフィールドにTooltip・Headerを付与し、インスペクタを読みやすく整理する。「Tooltipをつけて」「Headerで整理して」「インスペクタを見やすくして」といった依頼で発動する。フィールドの実際の用途をコードから読み取って正確な説明を書く。
+description: SerializeField に Tooltip・Header を付けてインスペクタを整理する。用途はコードから読み取る。「Tooltip をつけて」「Header で整理して」「インスペクタを見やすくして」で発動する。
 ---
 
 # Unity Annotate
