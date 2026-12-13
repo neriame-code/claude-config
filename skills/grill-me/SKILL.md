@@ -1,7 +1,6 @@
 ---
 name: grill-me
-description: A relentless interview to sharpen a plan or design.
-disable-model-invocation: true
+description: 要求の立て方や前提をユーザーと合わせるときに使う。決定を依存関係の木にし、今答えられる問いをまとめて、こちらの推奨案を「はい」で通せる形で一巡ずつ聞く。「詰めたい」「詰めて」のほか、要求の一段上の目的や前提が食い違っていそうなときに Claude から使う。
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
