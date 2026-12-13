@@ -1,4 +1,5 @@
-﻿[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+﻿[Console]::InputEncoding = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $raw = [Console]::In.ReadToEnd()
 if (-not $raw) { exit 0 }
 try { $o = $raw | ConvertFrom-Json } catch { exit 0 }
