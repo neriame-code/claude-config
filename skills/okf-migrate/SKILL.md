@@ -5,7 +5,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 
 # okf-migrate
 
-書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、全体の CLAUDE.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
+書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、~/.claude/practice.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
 
 ## OKF v0.3 の要点
 
