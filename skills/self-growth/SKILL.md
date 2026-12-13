@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 ### memory / CLAUDE.md 追記候補（最大3件）
 - 追記文面: <そのまま貼れる文>
   根拠: 「<発話の引用>」(<セッションID>, <日付>) ほか、出現 n回
-  置き場所: CLAUDE.md（ユーザーの要求） | preferences.md（会話から読み取った好み） | <プロジェクト>の memory
+  置き場所: CLAUDE.md（ユーザーの要求） | preferences.md（会話から読み取った好み） | <プロジェクト>/.claude/CLAUDE.md（プロジェクトの規則） | <プロジェクト>の memory
 
 ### 却下済みで再提案しなかった案: n件（名前のみ）
 
@@ -77,6 +77,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 - Skill: ~/.claude/skills/<name>/SKILL.md を作る（frontmatter は name + description、本文は日本語で簡潔に）
 - CLAUDE.md: diff を提示し、承認後に編集
 - preferences.md: CLAUDE.md の「会話から何を残すか」の条件を満たすものだけ。「規則の持ち方」に従い、編集して会話で一行伝え、コミットする
+- プロジェクトの規則: <プロジェクト>/.claude/CLAUDE.md へ。diff を提示し、承認後に編集
 - プロジェクト固有の知見は該当プロジェクトの memory へ
 - growth/log.md に「## <日付>」の下へ [採用]/[却下] と理由を1行ずつ追記
 - 1件でも採用したら、cleanup（対象 rules）を回すことをユーザーに提案する。採用した項目は cleanup の台帳に宣言を足す
