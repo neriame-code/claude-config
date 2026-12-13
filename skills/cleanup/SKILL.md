@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: practice.md・CLAUDE.md・Skill の description、プロジェクトの memory・ディレクトリの要らないものを、残す側に証拠を求める基準で洗い出し、合意を取って消す・縮める・移す。「掃除して」「メモリを整理して」「ディレクトリを片付けて」「規則を見直して」で発動。self-growth で足した後や、MEMORY.md の索引に中身が書かれていると気づいたら Claude から提案する。
+description: preferences.md・CLAUDE.md・Skill の description、プロジェクトの memory・ディレクトリの要らないものを、残す側に証拠を求める基準で洗い出し、合意を取って消す・縮める・移す。「掃除して」「メモリを整理して」「ディレクトリを片付けて」「規則を見直して」で発動。self-growth で足した後や、MEMORY.md の索引に中身が書かれていると気づいたら Claude から提案する。
 ---
 
 # Cleanup
@@ -22,7 +22,7 @@ description: practice.md・CLAUDE.md・Skill の description、プロジェク�
 
 | 対象 | 定義 | 中身 |
 |---|---|---|
-| rules | [targets/rules.md](targets/rules.md) | ~/.claude の practice.md・CLAUDE.md・Skill とエージェントの description |
+| rules | [targets/rules.md](targets/rules.md) | ~/.claude の preferences.md・CLAUDE.md・Skill とエージェントの description |
 | memory | [targets/memory.md](targets/memory.md) | プロジェクトの memory |
 | directory | [targets/directory.md](targets/directory.md) | プロジェクトのディレクトリ |
 

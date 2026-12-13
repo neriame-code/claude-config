@@ -67,7 +67,7 @@ node ~/.claude/skills/token-audit/session.js <ID> [--mark 正規表現]
 
 補助指標:
 
-- **固定前置きが占める割合** — システムプロンプト + CLAUDE.md（practice.md を含む） + Skill一覧 + ツール定義。
+- **固定前置きが占める割合** — システムプロンプト + CLAUDE.md（preferences.md を含む） + Skill一覧 + ツール定義。
   各セッションの初回ターンの文脈量を下限として積算した推定値。
 - **ツール別 tool_result 実量** — `shell:cat` / `shell:grep` が Read / Grep ツールを
   上回っていたら、上限の効かないシェル経由で探索している。

@@ -27,6 +27,57 @@
             ],
             "timeout": 10,
             "statusMessage": "shell read check"
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\09nis\\.claude\\hooks\\commit-name-guard.ps1"
+            ],
+            "timeout": 10,
+            "statusMessage": "commit message check"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\09nis\\.claude\\hooks\\self-check-prompt.ps1"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\09nis\\.claude\\hooks\\preferences-cap.ps1"
+            ],
+            "timeout": 10,
+            "statusMessage": "preferences length check"
           }
         ]
       }

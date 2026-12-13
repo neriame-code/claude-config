@@ -25,7 +25,7 @@ description: 複数セッションにまたがる実装計画を、入口の pla
 - 置き場所はプロジェクトの `.claude/work/<計画名>/`（無ければ作る）
 - ステップのファイル名はステップの番号にする（`steps/3.md`、`steps/6b-3.md`）
 - 親ステップのファイルは作らない。ステップを分けたときに共通する決定は入口に置く
-- 書式は~/.claude/practice.md の「Markdown 文書の書式（OKF）」に従う。frontmatter は templates のとおり（`type: Plan`）。ステップへの参照は `[steps/3.md](steps/3.md)` のようにリンクで書く
+- 書式は~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。frontmatter は templates のとおり（`type: Plan`）。ステップへの参照は `[steps/3.md](steps/3.md)` のようにリンクで書く
 
 ## 1. 作成する
 

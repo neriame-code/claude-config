@@ -1,19 +1,19 @@
 ---
 type: Spec
 title: cleanup の対象定義 rules
-description: ~/.claude の practice.md・CLAUDE.md・Skill とエージェントの description を掃除するときに読む。台帳（何のためにあるか・いつ要らなくなるか）と実態の照合、noticed-first の使い方、判定表。
+description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェントの description を掃除するときに読む。台帳（何のためにあるか・いつ要らなくなるか）と実態の照合、判定表。
 ---
 
 # 対象: rules
 
 ## 定義
 
-- 項目の単位: practice.md と CLAUDE.md は見出しのある節（中の箇条が別の目的を持つなら箇条）。Skill とエージェントは1つずつ。
-- コスト: practice.md・CLAUDE.md・Skill とエージェントの description は毎ターン読み込まれる。Skill の本体は呼ばれたときだけ。
+- 項目の単位: preferences.md と CLAUDE.md は見出しのある節（中の箇条が別の目的を持つなら箇条）。Skill とエージェントは1つずつ。
+- コスト: preferences.md・CLAUDE.md・Skill とエージェントの description は毎ターン読み込まれる。Skill の本体は呼ばれたときだけ。
   工程3で文字数を測り、大きいものから見る。
 - 証拠: 下の「証拠の取り方」。
 - 処置と戻し方: すべて git 管理下にあり、git で戻せる。退避はしない。
-  - practice.md は、分類表で合意を取ってから書き換え、CLAUDE.md の「規則の持ち方」に従ってコミットする。
+  - preferences.md は、分類表で合意を取ってから書き換え、CLAUDE.md の「規則の持ち方」に従ってコミットする。
   - CLAUDE.md は、どの判定でも差分を示して承認を得てから書き換える。
   - Skill の削除は、合意を取ってから `git rm` で行う。
 
@@ -25,11 +25,11 @@ description: ~/.claude の practice.md・CLAUDE.md・Skill とエージェント
 
 | 項目 | 何のためにあるか | いつ要らなくなるか | 想定頻度 | 出典 |
 |---|---|---|---|---|
-| practice.md「想像で話さない」 | 確かめずに事実のように言う事故を防ぐ | LLM がこの誤りをしなくなったと確かめられたとき | 毎セッション | 初期から |
+| preferences.md「事実の扱い」 | 確かめずに事実のように言う事故を防ぐ | LLM がこの誤りをしなくなったと確かめられたとき | 毎セッション | 初期から |
 
 - 想定頻度は「毎セッション」「作業の種類による」「稀な事故への備え」「一回きり」「明示呼び出しのみ」のどれか。
-- 出典は、入れたコミット、noticed-first の記録、ユーザーの発言など、辿れるもの。辿れなければ「不明」と書く。
-- 台帳は遅延の層に置く。practice.md・CLAUDE.md の本文に書き込まない（毎ターン読み込まれる量を増やさないため）。
+- 出典は、入れたコミット、ユーザーの発言など、辿れるもの。辿れなければ「不明」と書く。
+- 台帳は遅延の層に置く。preferences.md・CLAUDE.md の本文に書き込まない（毎ターン読み込まれる量を増やさないため）。
 - 台帳に宣言の無い項目は、工程5で「宣言なし」としてユーザーに宣言を求める。
   宣言を書けなかった項目は、それ自体が削除の候補になる。
 
@@ -37,10 +37,6 @@ description: ~/.claude の practice.md・CLAUDE.md・Skill とエージェント
 
 - `~/.claude/growth/stats.md`: Skill ごとの使用回数と最終使用日。想定頻度が「毎セッション」「作業の種類による」のものだけに使う。
   自動発動が数えられているかは未確認なので、0 件を「使われていない」の決め手にしない。
-- `~/.claude/growth/noticed-first.jsonl`: ユーザーに先に気づかれた記録。各行の `missed_cue` を読み、次のどちらかを項目に結びつける。
-  - 規則があるのに効かなかった（規則の文面か置き場所が悪い）
-  - 規則が気づきを妨げた（規則の見直しの候補）
-  どの規則にも結びつかない記録は、足す候補として報告に挙げる（足すのはこの Skill ではしない）。
 - `git log --follow -- <ファイル>`: 項目がいつ・なぜ入ったか。台帳の出典を埋めるのに使う。
 
 ## 判定表
@@ -50,7 +46,7 @@ description: ~/.claude の practice.md・CLAUDE.md・Skill とエージェント
 | 1 | 台帳に宣言が無い | 「宣言なし」としてユーザーに宣言を求める。書けなければ削除の候補 |
 | 2 | 宣言の「いつ要らなくなるか」を満たした | 削除の候補 |
 | 3 | 宣言の前提（防いでいる事故、対象のプロジェクト、ツールの仕様）が成り立たなくなった | 削除の候補 |
-| 4 | noticed-first で、この規則が気づきを妨げた記録がある | 書き直しの候補 |
+| 4 | preferences.md の好みが、CLAUDE.md の「会話から何を残すか」の条件（設定や hook で実現できない、出力を見て守れたか分かる、Claude Code が元からしていない）を満たさない | 削除か、設定・hook へ移す候補 |
 | 5 | 想定頻度が「毎セッション」「作業の種類による」なのに、使われた記録が想定を大きく下回る | 削除か、description を縮める候補 |
 | 6 | 別の場所に同じ知識がある（~/.claude/docs/document-as-code.md の「真の重複」） | 1つにまとめる |
 | 7 | 常時の層にあるが、document-as-code.md の4軸（頻度・時期・長さの比・読み損ねたときの被害）では遅延の層が合う | Skill・docs・hook へ移す |
@@ -66,15 +62,15 @@ description: ~/.claude の practice.md・CLAUDE.md・Skill とエージェント
 
 - 工程1: 書き換えないもの（プロジェクトの規則、memory、docs の本文）を宣言する。
 - 工程3: 次を出す。
-  - 毎ターン読み込まれるものの文字数（practice.md、CLAUDE.md、Skill とエージェントの description）:
+  - 毎ターン読み込まれるものの文字数（preferences.md、CLAUDE.md、Skill とエージェントの description）:
 
     ```
     powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\cleanup\scripts\measure.ps1"
     ```
 
   - 台帳にあって実体が無い項目、実体があって台帳に無い項目
-  - noticed-first.jsonl の行数と、前回の掃除より後に足された行
+  - preferences.md の行数（上限 40 行）
 - 工程5: 表の列に「想定頻度」と「コスト（文字数）」を足す。
 - 工程6: 消した項目は台帳からも消す。宣言を得た項目は台帳に足す。
-- 工程7: 消した・移した項目の名前で ~/.claude を Grep し、参照が残っていないことを確かめる（skills、docs、README、practice.md、CLAUDE.md）。
+- 工程7: 消した・移した項目の名前で ~/.claude を Grep し、参照が残っていないことを確かめる（skills、docs、README、preferences.md、CLAUDE.md）。
 - 工程8: 毎ターン読み込まれる文字数の before → after を挙げる。

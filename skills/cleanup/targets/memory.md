@@ -30,7 +30,7 @@ description: プロジェクトの memory（~/.claude/projects/<project>/memory/
 | 3 | 後の記述・決定で上書きされた | 今の結論だけ残す。途中経過は、今の結論を変えさせないための理由になるときだけ「理由」として1行残す |
 | 4 | 終わった（完了した TODO、解決した未決、済んだ予定） | 削除。結果が今後の判断に効くなら結論として残す |
 | 5 | そのセッションでしか意味がない細部（スクラッチパッドのファイル名、途中の数え上げ、結論に効かない測定値） | 削除 |
-| 6 | 置き場所が違う（再現したい手順、参照資料、計画の決定） | 移す。移動先は ~/.claude/practice.md の「記録の置き場所」に従う |
+| 6 | 置き場所が違う（再現したい手順、参照資料、計画の決定） | 移す。移動先は ~/.claude/docs/knowledge-format.md の「記録の置き場所」に従う |
 | 7 | 他のファイルと同じテーマ | 統合 |
 | 8 | どれにも当たらない | 残す |
 
@@ -60,7 +60,7 @@ description: プロジェクトの memory（~/.claude/projects/<project>/memory/
 - **索引（MEMORY.md）は1行1ポインタ。** `- [タイトル](file.md) — 何のファイルか` で、目安 60 字以内。
   決定内容・未決の中身は書かない（本文と2か所になり、更新のたびにずれる）。
 - frontmatter の description は、そのファイルを開くべきかを判断できる要約にする。日付付きの経過は入れない。
-- **frontmatter は ~/.claude/practice.md の「Markdown 文書の書式（OKF）」に従う。** トップレベルの `type`（metadata.type と同じ値）と `title`（索引のリンク文字列と同じ）を必ず持たせる。畳む・統合するときも消さない。
+- **frontmatter は ~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。** トップレベルの `type`（metadata.type と同じ値）と `title`（索引のリンク文字列と同じ）を必ず持たせる。畳む・統合するときも消さない。
 - 不要になったファイルは、OKF の `status: deprecated` で残さず削除する。
 
 ## 工程ごとの差分

@@ -12,7 +12,7 @@ agent: general-purpose
 発見し、Skill化・メモリ化を提案する成長サイクル。削除や整理は行わない（cleanup Skill が受け持つ）。
 
 このスキルはサブエージェントとして動く。提案の一覧だけを返し、Skill の作成・CLAUDE.md の
-編集・log.md への追記は行わない。それらは呼び出し元が CLAUDE.md と practice.md の方針に従って行う。
+編集・log.md への追記は行わない。それらは呼び出し元が CLAUDE.md の方針に従って行う。
 
 ## データの場所
 
@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 - `growth/log.md` — **却下済みの案は理由ごと把握し、再提案しない**(初回は無くてよい)
 - 既存Skillの一覧 — `~/.claude/skills/*/SKILL.md` の frontmatter(name と description)だけを
   Grep で集める。本文まで読むのは候補と被りそうなSkillのみ
-- `~/.claude/CLAUDE.md` と `~/.claude/practice.md` — 既に方針化されている内容を追記候補から除くため
+- `~/.claude/CLAUDE.md` と `~/.claude/preferences.md` — 既に方針化されている内容を追記候補から除くため
 
 ### 3. コーパスを読んでパターンを発見する
 
@@ -69,14 +69,14 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 ### memory / CLAUDE.md 追記候補（最大3件）
 - 追記文面: <そのまま貼れる文>
   根拠: 「<発話の引用>」(<セッションID>, <日付>) ほか、出現 n回
-  置き場所: CLAUDE.md（ユーザーの要求） | practice.md（Claude の進め方） | <プロジェクト>の memory
+  置き場所: CLAUDE.md（ユーザーの要求） | preferences.md（会話から読み取った好み） | <プロジェクト>の memory
 
 ### 却下済みで再提案しなかった案: n件（名前のみ）
 
 ### 採用後の手順（呼び出し元向け）
 - Skill: ~/.claude/skills/<name>/SKILL.md を作る（frontmatter は name + description、本文は日本語で簡潔に）
 - CLAUDE.md: diff を提示し、承認後に編集
-- practice.md: CLAUDE.md の「規則の持ち方」に従い、編集して会話で一行伝え、理由付きでコミットする
+- preferences.md: CLAUDE.md の「会話から何を残すか」の条件を満たすものだけ。「規則の持ち方」に従い、編集して会話で一行伝え、コミットする
 - プロジェクト固有の知見は該当プロジェクトの memory へ
 - growth/log.md に「## <日付>」の下へ [採用]/[却下] と理由を1行ずつ追記
 - 1件でも採用したら、cleanup（対象 rules）を回すことをユーザーに提案する。採用した項目は cleanup の台帳に宣言を足す

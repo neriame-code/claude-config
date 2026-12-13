@@ -1,6 +1,6 @@
 $b = Join-Path $env:USERPROFILE ".claude"
 $rows = @()
-foreach ($f in "practice.md", "CLAUDE.md") {
+foreach ($f in "preferences.md", "CLAUDE.md") {
     $rows += [pscustomobject]@{ Item = $f; Chars = (Get-Content (Join-Path $b $f) -Raw -Encoding utf8).Length }
 }
 $total = 0

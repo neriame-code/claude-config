@@ -23,7 +23,7 @@ disable-model-invocation: true
 
 ### 3. 文書化する
 
-書式は~/.claude/practice.md の「Markdown 文書の書式（OKF）」に従う。
+書式は~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。
 
 ```markdown
 ---

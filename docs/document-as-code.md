@@ -95,4 +95,4 @@ description: ハーネス（CLAUDE.md・Skill・memory・docs・hook）に知識
 ### Shotgun Surgery（1つの変更で複数箇所を直す羽目になる状態）
 
 知識の重複は機械で検出できず、変更したときに気づくしかない。
-判断が要るので機能にはせず、~/.claude/practice.md の「修正はまとめてから出す」というルールで扱う。
+判断が要るので機能にはせず、~/.claude/preferences.md の「修正点は、同種の箇所を洗い出してまとめて出す」で扱う。

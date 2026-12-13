@@ -34,7 +34,7 @@ description: 今セッションの議論・決定・残作業を、別セッシ�
   分かるようにする。過去に、資料作成後にコードが変わり、次セッションが
   古い前提のまま作業しかけたケースがある
 - 相対日付(「明日」「来週」)は絶対日付に直す
-- 書式は~/.claude/practice.md の「Markdown 文書の書式（OKF）」に従う
+- 書式は~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う
   - メモリに書くときは、メモリの frontmatter にトップレベルの `type`（metadata.type と同じ値）と `title` を入れる
   - ファイルに書くときは、先頭に次の frontmatter を置く
 

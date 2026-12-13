@@ -5,7 +5,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 
 # okf-migrate
 
-書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、~/.claude/practice.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
+書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
 
 ## OKF v0.3 の要点
 
@@ -29,7 +29,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 
 ## 触らないもの
 
-- SKILL.md、CLAUDE.md、practice.md、AGENTS.md、README.md、エージェント定義、MEMORY.md。frontmatter を足さない。
+- SKILL.md、CLAUDE.md、preferences.md、AGENTS.md、README.md、エージェント定義、MEMORY.md。frontmatter を足さない。
 - 本文。この Skill で書き換えるのは frontmatter と、新しく作る文書ディレクトリの `index.md` だけ。
   - 例外: 予約名（`index.md` / `log.md`）を概念として使っているファイルのリネーム。承認を得てから行い、参照も追従させる。
 - memory の `[[name]]`。Markdown リンクに置き換えない。
@@ -63,7 +63,7 @@ node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
   - `name` と `metadata` は残す。
   - ここは判断が要らないので、表は件数と例外だけにしてよい。
 - **文書**
-  - `type`: 本文を読み、practice.md の「Markdown 文書の書式（OKF）」の語彙から選ぶ。判断が要るのでスクリプトにしない。
+  - `type`: 本文を読み、docs/knowledge-format.md の「Markdown 文書の書式（OKF）」の語彙から選ぶ。判断が要るのでスクリプトにしない。
   - `title`: 先頭の `#` 見出し。見出しが無ければ内容から付ける。
   - `description`: そのファイルを開くべきかを判断できる1文。
   - 語彙に合わないファイル、2つの type にまたがるファイルは、表で挙げて確認する。
