@@ -14,7 +14,7 @@ if (positional.length !== 1) {
 const bundleRoot = resolve(positional[0]);
 const required = (opt("--require") ?? "type,title,description").split(",").filter(Boolean);
 const RESERVED = new Set(["index.md", "log.md"]);
-const KNOWN_NON_CONCEPT = new Set(["README.md", "AGENTS.md", "CLAUDE.md", "SKILL.md", "CONTRIBUTING.md", "MEMORY.md"]);
+const KNOWN_NON_CONCEPT = new Set(["README.md", "AGENTS.md", "CLAUDE.md", "practice.md", "SKILL.md", "CONTRIBUTING.md", "MEMORY.md"]);
 const STATUS = new Set(["draft", "stable", "deprecated"]);
 
 function walk(dir, out = []) {

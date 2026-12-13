@@ -8,7 +8,7 @@ agent: general-purpose
 # Term Consistency
 
 このスキルはサブエージェントとして動く。検出結果と用語表の案だけを返し、glossary.md の
-作成・更新と本文の置換は行わない。それらは呼び出し元が CLAUDE.md の承認方針に従って行う。
+作成・更新と本文の置換は行わない。それらは呼び出し元が CLAUDE.md と practice.md の方針に従って行う。
 
 ## ワークフロー
 
