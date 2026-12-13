@@ -88,7 +88,7 @@ description: ハーネス（CLAUDE.md・Skill・memory・docs・hook）に知識
 
 1. 編集した直後：PostToolUse hook で、編集したファイルだけを軽く検査する。memory と .claude/work はコミットされないので、ここで拾う。
 2. コミットするとき：pre-commit で、人間用の文書全体を検査する。
-3. 定期的に、または手動で：判断が要るもの（doc-probe、memory-cleanup）を Skill で走らせる。
+3. 定期的に、または手動で：判断が要るもの（doc-probe、cleanup）を Skill で走らせる。
 
 どの時点でも、成功したら何も出力せず、失敗したら理由と直し方を出す。
 

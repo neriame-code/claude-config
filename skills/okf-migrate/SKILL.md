@@ -97,7 +97,7 @@ node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
   - 記号で始まる値
   - タブ字下げ
 - 入れ子の中身は、1段の `key: value` と `- 値` しか見ない。
-- `[[...]]` は数えるだけで、切れは見ない。memory の `[[name]]` の切れは memory-cleanup で見る。
+- `[[...]]` は数えるだけで、切れは見ない。memory の `[[name]]` の切れは cleanup（対象 memory）で見る。
 - `type` の値が語彙に入っているかは見ない。手順2で人が見る。
 
 ## 報告
