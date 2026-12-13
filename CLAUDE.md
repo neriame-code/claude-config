@@ -43,6 +43,8 @@
   OKF v0.3（Open Knowledge Format）に従って書く。
 
 ## コミット・PR
+- コミットはユーザーが指示してから行う。変更の承認はコミットの指示を含まない。
+  例外は「規則の持ち方」にある practice.md の変更だけ。
 - コミットメッセージに `Co-Authored-By: Claude ...` など、Claude を共同作成者・
   貢献者として記す行を入れない。PR 本文の「Generated with Claude Code」などの
   帰属表示も入れない。

@@ -37,6 +37,7 @@ git -C C:\dev\Crabundance-release status --short --branch
 
 ## 3. release にコミットして push する
 
+- 修正を報告し、ユーザーからコミットの指示を受けてからコミットする。
 - コミットは commit-organize Skill の流儀で、release の worktree で行う。
 - push（`git -C C:\dev\Crabundance-release push origin release`）の前に毎回ユーザーに確認する。
 
