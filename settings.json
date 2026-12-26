@@ -1,4 +1,8 @@
 {
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "disableClaudeAiConnectors": true,
   "cleanupPeriodDays": 3650,
   "env": {
     "CLAUDE_CODE_COZY_TEAPOT": "relaxed"
@@ -134,6 +138,7 @@
     ]
   },
   "skillOverrides": {
+    "sop": "off",
     "doc-probe": "user-invocable-only",
     "draft-review": "user-invocable-only",
     "explain-like-tutor": "user-invocable-only",

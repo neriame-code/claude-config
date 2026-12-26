@@ -33,7 +33,7 @@ $tools = @('Skill', 'Read', 'Grep', 'Glob', 'Bash(python:*)', 'Bash(git -C:*)', 
 $target = Join-Path $outDir ((Get-Date -Format 'yyyy-MM-dd') + '.md')
 $tmp = "$target.part"
 try {
-  & $exe -p $prompt --allowedTools $tools | Out-File -FilePath $tmp -Encoding utf8
+  & $exe -p $prompt --permission-mode manual --allowedTools $tools | Out-File -FilePath $tmp -Encoding utf8
   if ($LASTEXITCODE -ne 0) { throw "claude の終了コード $LASTEXITCODE" }
   if ((Get-Item $tmp).Length -lt 200) { throw 'レポートが空に近い' }
   Move-Item -Force $tmp $target
