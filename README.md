@@ -12,6 +12,7 @@ Claude Code の個人設定（`~/.claude`）です。普段どうやって Claud
 | `skills/` | 作業ごとのSkill。Unity開発、コードレビュー、文書の推敲、記録の整理など |
 | `agents/` | サブエージェントの定義 |
 | `hooks/` | `settings.json` から呼ぶスクリプト（hook、ステータスラインなど） |
+| `output-styles/` | 返答の文体の指定と見本 |
 | `docs/` | 運用についての文書 |
 
 memory・会話記録・キャッシュなど、このPCでしか使わないファイルは `.gitignore` で除外

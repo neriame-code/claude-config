@@ -9,6 +9,7 @@
   },
   "model": "opus",
   "language": "japanese",
+  "outputStyle": "plain-talk",
   "attribution": {
     "commit": "",
     "pr": "",
