@@ -7,32 +7,62 @@
   "env": {
     "CLAUDE_CODE_COZY_TEAPOT": "relaxed"
   },
-  "model": "opus",
-  "language": "japanese",
-  "outputStyle": "plain-talk",
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "sop": "off",
+    "doc-probe": "user-invocable-only",
+    "draft-review": "user-invocable-only",
+    "explain-like-tutor": "user-invocable-only",
+    "grill-me": "user-invocable-only",
+    "parallel-code-review": "user-invocable-only",
+    "release-sync": "user-invocable-only",
+    "sakurai": "user-invocable-only",
+    "sprite-part": "user-invocable-only",
+    "term-consistency": "user-invocable-only",
+    "unity-annotate": "user-invocable-only",
+    "unity-debug": "user-invocable-only",
+    "unity-refactor": "user-invocable-only",
+    "unity-test-add": "user-invocable-only",
+    "unity-webgl-debug": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only",
+    "dataviz": "user-invocable-only",
+    "keybindings-help": "user-invocable-only",
+    "code-review": "user-invocable-only",
+    "simplify": "user-invocable-only",
+    "ship-local": "user-invocable-only",
+    "steward": "user-invocable-only",
+    "fewer-permission-prompts": "user-invocable-only",
+    "claude-approvals": "user-invocable-only",
+    "loop": "user-invocable-only",
+    "schedule": "user-invocable-only",
+    "eval-builder": "user-invocable-only",
+    "claude-api": "user-invocable-only",
+    "run": "user-invocable-only",
+    "plugin-authoring": "user-invocable-only",
+    "init": "user-invocable-only",
+    "security-review": "user-invocable-only"
   },
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "Bash|PowerShell",
         "hooks": [
-          {
-            "type": "command",
-            "command": "powershell.exe",
-            "args": [
-              "-NoProfile",
-              "-ExecutionPolicy",
-              "Bypass",
-              "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\deny-shell-read.ps1"
-            ],
-            "timeout": 10,
-            "statusMessage": "shell read check"
-          },
           {
             "type": "command",
             "command": "powershell.exe",
@@ -156,58 +186,18 @@
       }
     ]
   },
-  "skillOverrides": {
-    "sop": "off",
-    "doc-probe": "user-invocable-only",
-    "draft-review": "user-invocable-only",
-    "explain-like-tutor": "user-invocable-only",
-    "grill-me": "user-invocable-only",
-    "parallel-code-review": "user-invocable-only",
-    "release-sync": "user-invocable-only",
-    "sakurai": "user-invocable-only",
-    "sprite-part": "user-invocable-only",
-    "term-consistency": "user-invocable-only",
-    "unity-annotate": "user-invocable-only",
-    "unity-debug": "user-invocable-only",
-    "unity-refactor": "user-invocable-only",
-    "unity-test-add": "user-invocable-only",
-    "unity-webgl-debug": "user-invocable-only",
-    "anthropic-skills:android-widget-builder": "user-invocable-only",
-    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
-    "anthropic-skills:built-in-browser": "user-invocable-only",
-    "anthropic-skills:chrome-browser": "user-invocable-only",
-    "anthropic-skills:computer-use": "user-invocable-only",
-    "anthropic-skills:deep-research": "user-invocable-only",
-    "anthropic-skills:docs": "user-invocable-only",
-    "anthropic-skills:google-workspace": "user-invocable-only",
-    "anthropic-skills:import-memory": "user-invocable-only",
-    "anthropic-skills:pdf": "user-invocable-only",
-    "anthropic-skills:skill-creator": "user-invocable-only",
-    "anthropic-skills:xlsx": "user-invocable-only",
-    "dataviz": "user-invocable-only",
-    "keybindings-help": "user-invocable-only",
-    "code-review": "user-invocable-only",
-    "simplify": "user-invocable-only",
-    "ship-local": "user-invocable-only",
-    "steward": "user-invocable-only",
-    "fewer-permission-prompts": "user-invocable-only",
-    "claude-approvals": "user-invocable-only",
-    "loop": "user-invocable-only",
-    "schedule": "user-invocable-only",
-    "eval-builder": "user-invocable-only",
-    "claude-api": "user-invocable-only",
-    "run": "user-invocable-only",
-    "plugin-authoring": "user-invocable-only",
-    "init": "user-invocable-only",
-    "security-review": "user-invocable-only"
-  },
   "statusLine": {
     "type": "command",
     "command": "bash C:/Users/09nis/.claude/hooks/statusline.sh"
   },
+  "language": "japanese",
+  "outputStyle": "plain-talk",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   }

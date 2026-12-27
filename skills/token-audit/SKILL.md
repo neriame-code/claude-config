@@ -70,7 +70,7 @@ node ~/.claude/skills/token-audit/session.js <ID> [--mark 正規表現]
 - **固定前置きが占める割合** — システムプロンプト + CLAUDE.md（preferences.md を含む） + Skill一覧 + ツール定義。
   各セッションの初回ターンの文脈量を下限として積算した推定値。
 - **ツール別 tool_result 実量** — `shell:cat` / `shell:grep` が Read / Grep ツールを
-  上回っていたら、上限の効かないシェル経由で探索している。
+  上回っていたら、CLAUDE.md の「ツールの使い分け」が守られていない。
 - **Read の拡張子別** — `.png` が上位なら画像を文脈に置きすぎている。
 
 1セッション単位で読むときの要点（2026-09-29 に Bound-Per-Minute の3セッションで確認）:

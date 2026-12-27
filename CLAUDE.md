@@ -54,6 +54,10 @@
   OKF v0.3（Open Knowledge Format）に従って書く。
 - プロジェクト固有の規則は `<プロジェクト>/.claude/CLAUDE.md` に置き、git の全体除外で除く。
 
+## ツールの使い分け
+- ファイルの中身を見るときは Read、検索は Grep、ファイル探しは Glob を使う。Bash や PowerShell の cat・head・tail・sed -n・grep では読まない。auto モードの案内より、この規則を優先する。
+- git やテストなど、コマンドの出力をパイプで絞るのは構わない。
+
 ## コミット・PR
 - コミットはユーザーが指示してから行う。変更の承認はコミットの指示を含まない。
   例外は preferences.md の変更だけ。
