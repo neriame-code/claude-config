@@ -1,7 +1,7 @@
 ---
 type: Spec
 title: cleanup の対象定義 rules
-description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェントの description を掃除するときに読む。台帳（何のためにあるか・いつ要らなくなるか）と実態の照合、判定表。
+description: C:/dev/claude-home の preferences.md・CLAUDE.md・Skill とエージェントの description を掃除するときに読む。台帳（何のためにあるか・いつ要らなくなるか）と実態の照合、判定表。
 ---
 
 # 対象: rules
@@ -21,7 +21,7 @@ description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェン
 
 ### 台帳
 
-`~/.claude/skills/cleanup/ledger.md` に、項目ごとに次を書く。無ければ初回に作る。
+`C:/dev/claude-home/skills/cleanup/ledger.md` に、項目ごとに次を書く。無ければ初回に作る。
 
 | 項目 | 何のためにあるか | いつ要らなくなるか | 想定頻度 | 出典 |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェン
 
 ### 実態
 
-- `~/.claude/growth/stats.md`: Skill ごとの使用回数と最終使用日。想定頻度が「毎セッション」「作業の種類による」のものだけに使う。
+- `C:/dev/claude-home/growth/stats.md`: Skill ごとの使用回数と最終使用日。想定頻度が「毎セッション」「作業の種類による」のものだけに使う。
   自動発動が数えられているかは未確認なので、0 件を「使われていない」の決め手にしない。
 - `git log --follow -- <ファイル>`: 項目がいつ・なぜ入ったか。台帳の出典を埋めるのに使う。
 
@@ -48,7 +48,7 @@ description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェン
 | 3 | 宣言の前提（防いでいる事故、対象のプロジェクト、ツールの仕様）が成り立たなくなった | 削除の候補 |
 | 4 | preferences.md の好みが、CLAUDE.md の「会話から何を残すか」の条件（設定や hook で実現できない、出力を見て守れたか分かる、Claude Code が元からしていない）を満たさない | 削除か、設定・hook へ移す候補 |
 | 5 | 想定頻度が「毎セッション」「作業の種類による」なのに、使われた記録が想定を大きく下回る | 削除か、description を縮める候補 |
-| 6 | 別の場所に同じ知識がある（~/.claude/docs/document-as-code.md の「真の重複」） | 1つにまとめる |
+| 6 | 別の場所に同じ知識がある（C:/dev/claude-home/docs/document-as-code.md の「真の重複」） | 1つにまとめる |
 | 7 | 常時の層にあるが、document-as-code.md の4軸（頻度・時期・長さの比・読み損ねたときの被害）では遅延の層が合う | Skill・docs・hook へ移す |
 | 8 | 目的に対して文面や description が長い | 縮める |
 | 9 | どれにも当たらない | 残す |
@@ -65,12 +65,12 @@ description: ~/.claude の preferences.md・CLAUDE.md・Skill とエージェン
   - 毎ターン読み込まれるものの文字数（preferences.md、CLAUDE.md、Skill とエージェントの description）:
 
     ```
-    powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\cleanup\scripts\measure.ps1"
+    powershell -ExecutionPolicy Bypass -File "C:\dev\claude-home\skills\cleanup\scripts\measure.ps1"
     ```
 
   - 台帳にあって実体が無い項目、実体があって台帳に無い項目
   - preferences.md の行数（上限 40 行）
 - 工程5: 表の列に「想定頻度」と「コスト（文字数）」を足す。
 - 工程6: 消した項目は台帳からも消す。宣言を得た項目は台帳に足す。
-- 工程7: 消した・移した項目の名前で ~/.claude を Grep し、参照が残っていないことを確かめる（skills、docs、README、preferences.md、CLAUDE.md）。
+- 工程7: 消した・移した項目の名前で C:/dev/claude-home を Grep し、参照が残っていないことを確かめる（skills、docs、README、preferences.md、CLAUDE.md）。
 - 工程8: 毎ターン読み込まれる文字数の before → after を挙げる。

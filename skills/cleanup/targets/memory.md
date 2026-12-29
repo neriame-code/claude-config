@@ -1,7 +1,7 @@
 ---
 type: Spec
 title: cleanup の対象定義 memory
-description: プロジェクトの memory（~/.claude/projects/<project>/memory/）を掃除するときに読む。記述ごとの判定表、書き方の規則、工程ごとの差分。
+description: プロジェクトの memory（C:/dev/claude-home/projects/<project>/memory/）を掃除するときに読む。記述ごとの判定表、書き方の規則、工程ごとの差分。
 ---
 
 # 対象: memory
@@ -30,7 +30,7 @@ description: プロジェクトの memory（~/.claude/projects/<project>/memory/
 | 3 | 後の記述・決定で上書きされた | 今の結論だけ残す。途中経過は、今の結論を変えさせないための理由になるときだけ「理由」として1行残す |
 | 4 | 終わった（完了した TODO、解決した未決、済んだ予定） | 削除。結果が今後の判断に効くなら結論として残す |
 | 5 | そのセッションでしか意味がない細部（スクラッチパッドのファイル名、途中の数え上げ、結論に効かない測定値） | 削除 |
-| 6 | 置き場所が違う（毎回守る規則、再現したい手順、参照資料、計画の決定） | 移す。移動先は ~/.claude/docs/knowledge-format.md の「記録の置き場所」に従う |
+| 6 | 置き場所が違う（毎回守る規則、再現したい手順、参照資料、計画の決定） | 移す。移動先は C:/dev/claude-home/docs/knowledge-format.md の「記録の置き場所」に従う |
 | 7 | 他のファイルと同じテーマ | 統合 |
 | 8 | どれにも当たらない | 残す |
 
@@ -60,7 +60,7 @@ description: プロジェクトの memory（~/.claude/projects/<project>/memory/
 - **索引（MEMORY.md）は1行1ポインタ。** `- [タイトル](file.md) — 何のファイルか` で、目安 60 字以内。
   決定内容・未決の中身は書かない（本文と2か所になり、更新のたびにずれる）。
 - frontmatter の description は、そのファイルを開くべきかを判断できる要約にする。日付付きの経過は入れない。
-- **frontmatter は ~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。** トップレベルの `type`（metadata.type と同じ値）と `title`（索引のリンク文字列と同じ）を必ず持たせる。畳む・統合するときも消さない。
+- **frontmatter は C:/dev/claude-home/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。** トップレベルの `type`（metadata.type と同じ値）と `title`（索引のリンク文字列と同じ）を必ず持たせる。畳む・統合するときも消さない。
 - 不要になったファイルは、OKF の `status: deprecated` で残さず削除する。
 
 ## 工程ごとの差分
@@ -73,7 +73,7 @@ description: プロジェクトの memory（~/.claude/projects/<project>/memory/
   - 索引にあってファイルが無いもの、ファイルがあって索引に無いもの
   - `[[name]]` のうち、対応するファイルが無いもの
   - 索引の行のうち 60 字を超えるもの
-  - `node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <memoryディレクトリ>` の結果
+  - `node C:/dev/claude-home/skills/okf-migrate/scripts/okf-check.mjs <memoryディレクトリ>` の結果
 - 工程4: 全ファイルを1回ずつ Read する（ファイル間の重複と食い違いを見るため、全文が要る）。
   同じファイルを読み直さない。記述が docs・コミット・ファイルを指していれば、その実在を確かめる。
 - 工程5: 先に横断の一覧（ファイルをまたぐ重複と出現箇所、食い違っている記述）を出し、続けてファイルごとの表を出す。

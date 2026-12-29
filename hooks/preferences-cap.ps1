@@ -6,7 +6,7 @@ try { $o = $raw | ConvertFrom-Json } catch { exit 0 }
 $path = $o.tool_input.file_path
 if (-not $path) { exit 0 }
 
-$target = Join-Path $env:USERPROFILE '.claude\preferences.md'
+$target = Join-Path (Split-Path $PSScriptRoot -Parent) 'preferences.md'
 $norm = ($path -replace '/', '\')
 if ($norm -notlike $target) { exit 0 }
 if (-not (Test-Path $target)) { exit 0 }

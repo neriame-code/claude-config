@@ -1,4 +1,4 @@
-$b = Join-Path $env:USERPROFILE ".claude"
+$b = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
 $rows = @()
 foreach ($f in "preferences.md", "CLAUDE.md") {
     $rows += [pscustomobject]@{ Item = $f; Chars = (Get-Content (Join-Path $b $f) -Raw -Encoding utf8).Length }

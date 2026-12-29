@@ -28,7 +28,7 @@ model: sonnet
 ## 実行
 
 ```powershell
-& "$env:USERPROFILE\.claude\skills\token-audit\audit.ps1" -SinceDays 30
+& "C:\dev\claude-home\skills\token-audit\audit.ps1" -SinceDays 30
 ```
 
 主なオプション:
@@ -38,13 +38,13 @@ model: sonnet
 | `-SinceDays N` | 直近N日のセッションだけを対象にする。施策の前後比較はこれを使う |
 | `-TopSessions N` | 消費上位セッションの表示数 |
 | `-Json` | 主要指標・文脈サイズ別割合・ツール別上位8・Read拡張子別上位5 を JSON で返す |
-| `-ProjectsRoot <path>` | 既定は `~/.claude/projects` |
+| `-ProjectsRoot <path>` | 既定は `C:/dev/claude-home/projects` |
 
 1セッション単位（Bash で実行する。PowerShell 5.1 だと日本語が化けることがある）:
 
 ```sh
-node ~/.claude/skills/token-audit/session.js list [--n 件数] [--project 名前の一部]
-node ~/.claude/skills/token-audit/session.js <ID> [--mark 正規表現]
+node C:/dev/claude-home/skills/token-audit/session.js list [--n 件数] [--project 名前の一部]
+node C:/dev/claude-home/skills/token-audit/session.js <ID> [--mark 正規表現]
 ```
 
 `--mark` はツールの見出し（出力の「ツール別」の欄の `Bash:node sweep.js`、`Read:foo.md(全文)` など）に当て、

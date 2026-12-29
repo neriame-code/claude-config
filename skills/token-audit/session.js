@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const os = require('os');
 
 const USAGE = `使い方:
   node session.js list [--n 件数] [--project 名前の一部]
@@ -8,7 +7,7 @@ const USAGE = `使い方:
 セッションID は ~/.claude/projects/*/<ID>.jsonl から探す。
 --mark はツールの見出し（「ツール別」の欄に出る Bash:node sweep.js、Read:foo.md(全文) など）に当て、最初に当たった呼び出しの時点の文脈を出す。`;
 
-const ROOT = path.join(os.homedir(), '.claude', 'projects');
+const ROOT = path.join(__dirname, '..', '..', 'projects');
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
 const K = (n) => (n / 1e3).toFixed(1) + 'K';

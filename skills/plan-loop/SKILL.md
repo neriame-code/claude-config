@@ -33,7 +33,7 @@ description: implementation-plan で作った計画を、指示役と実行役�
 Bash の run_in_background で起動する。
 
 ```
-python -I ~/.claude/skills/plan-loop/run_loop.py --plan <計画のディレクトリ> [--max-rounds N] [--budget USD] [--director-model M] [--worker-model M]
+python -I C:/dev/claude-home/skills/plan-loop/run_loop.py --plan <計画のディレクトリ> [--max-rounds N] [--budget USD] [--director-model M] [--worker-model M]
 ```
 
 - プロジェクトの場所は、計画のディレクトリの3つ上として決める。違うなら `--project` を付ける

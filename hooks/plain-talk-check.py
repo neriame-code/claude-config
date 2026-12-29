@@ -9,8 +9,9 @@ import tempfile
 import time
 
 HOME = os.path.expanduser("~")
-DATA = os.path.join(HOME, ".claude", "plain-talk-data")
-STYLE = os.path.join(HOME, ".claude", "output-styles", "plain-talk.md")
+CLAUDE_HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(CLAUDE_HOME, "plain-talk-data")
+STYLE = os.path.join(CLAUDE_HOME, "output-styles", "plain-talk.md")
 SAMPLES = os.path.join(DATA, "samples.txt")
 LOG = os.path.join(DATA, "log.jsonl")
 MODEL = "opus"

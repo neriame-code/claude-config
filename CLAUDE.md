@@ -2,7 +2,7 @@
 
 このファイルはユーザーの要求。Claude が会話から読み取った好みは次のファイルにある。
 
-@~/.claude/preferences.md
+@C:/dev/claude-home/preferences.md
 
 ## 会話から何を残すか
 - 会話の中身は Claude が仕分け、置き場所・効く範囲・寿命を決める。私は仕分けも規則書きもしない。
@@ -37,7 +37,7 @@
 - ユーザーが相談しているだけのときは変更しない。変更は求められてから行う。
 - 人間用のファイルの削除、`git reset --hard`、force push、コミットの書き換えなど
   破壊的・不可逆な操作は、実行前に必ず確認を取る。
-- Claude 用のファイル（memory、~/.claude/plans/、各プロジェクトの .claude/work/）は承認なしで
+- Claude 用のファイル（memory、C:/dev/claude-home/plans/、各プロジェクトの .claude/work/）は承認なしで
   書き・直し・消してよい。やったら伝える。それ以外は人間用で、書くのも消すのも承認を得る。
 
 ## 選択肢

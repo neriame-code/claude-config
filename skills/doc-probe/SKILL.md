@@ -74,7 +74,7 @@ agent: general-purpose
 ## フェーズ2：実行
 
 ```
-bash ~/.claude/skills/doc-probe/scripts/probe.sh -q <設問ファイル> -d <文書ファイル> -o <出力先> -n 3
+bash C:/dev/claude-home/skills/doc-probe/scripts/probe.sh -q <設問ファイル> -d <文書ファイル> -o <出力先> -n 3
 ```
 
 - 並列実行され、8KB程度の文書で全体1〜2分、3回で$0.10〜0.15程度
@@ -104,7 +104,7 @@ bash ~/.claude/skills/doc-probe/scripts/probe.sh -q <設問ファイル> -d <文
 「誤読」判定が出た設問は、そのままでは文書の欠陥かモデルの限界か区別できない。
 
 ```
-bash ~/.claude/skills/doc-probe/scripts/probe.sh -q <設問ファイル> -d <文書ファイル> -o <出力先> -n 3 -m sonnet
+bash C:/dev/claude-home/skills/doc-probe/scripts/probe.sh -q <設問ファイル> -d <文書ファイル> -o <出力先> -n 3 -m sonnet
 ```
 
 - Sonnet も同様に誤読する → **文書の問題**。修正対象

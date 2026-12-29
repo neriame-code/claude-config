@@ -2,8 +2,8 @@
 # 永続コーパス(~/.claude/growth/corpus)を生成する。self-growth スキルの前処理。
 # 生履歴が自動クリーンアップで消えてもコーパスは残る。差分実行対応。
 param(
-    [string]$ProjectsDir = "$env:USERPROFILE\.claude\projects",
-    [string]$GrowthDir   = "$env:USERPROFILE\.claude\growth"
+    [string]$ProjectsDir = (Join-Path (Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent) 'projects'),
+    [string]$GrowthDir   = (Join-Path (Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent) 'growth')
 )
 
 $ErrorActionPreference = 'Stop'

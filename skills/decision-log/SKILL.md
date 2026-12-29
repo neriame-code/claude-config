@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 ## フォーマット
 
-書式は~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。
+書式はC:/dev/claude-home/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。
 
 ```markdown
 ---
@@ -52,7 +52,7 @@ description: <何についての決定か。開くべきかを判断できる1�
 2. 既存ADRを確認し、矛盾・置き換えがあれば旧ADRの frontmatter に
    `status: deprecated` と `superseded_by: <新ADRのファイル名>` を足す。旧ADRの本文は書き換えない
 3. ADRを書く。docs/adr/ を新しく作ったときは、docs/index.md に adr/ を足す。
-   本文は `node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs docs --print-index` の出力を使う
+   本文は `node C:/dev/claude-home/skills/okf-migrate/scripts/okf-check.mjs docs --print-index` の出力を使う
 4. 要点をユーザーに報告する
 
 ## 注意

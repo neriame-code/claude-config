@@ -7,10 +7,17 @@ $cmd = $o.tool_input.command
 if (-not $cmd) { exit 0 }
 if ($cmd -notmatch 'git\b[^|;&\r\n]*\bcommit\b') { exit 0 }
 
-$home_claude = Join-Path $env:USERPROFILE '.claude'
+$home_claude = Split-Path $PSScriptRoot -Parent
+$homes = @($home_claude)
+$item = Get-Item -LiteralPath $home_claude -Force -ErrorAction SilentlyContinue
+if ($item -and $item.LinkType) { $homes += @($item.Target | ForEach-Object { ([string]$_).TrimEnd('\') }) }
 $cwd = ''
 if ($o.cwd) { $cwd = ($o.cwd -replace '/', '\').TrimEnd('\') }
-$inRepo = ($cwd -ieq $home_claude) -or ($cmd -match '~/\.claude(["''\s/\\;&]|$)') -or ($cmd -match [regex]::Escape($home_claude))
+$inRepo = ($homes -icontains $cwd) -or ($cmd -match '~/\.claude(["''\s/\\;&]|$)')
+foreach ($h in $homes) {
+  if ($cmd -match [regex]::Escape($h)) { $inRepo = $true }
+  if ($cmd -match [regex]::Escape(($h -replace '\\', '/'))) { $inRepo = $true }
+}
 if (-not $inRepo) { exit 0 }
 
 $projects = Join-Path $home_claude 'projects'
@@ -25,7 +32,7 @@ foreach ($d in Get-ChildItem $projects -Directory) {
     $p = $part.Trim('-')
     if ($p -match '^.*(?:RustProjects|Projects|home-[^-]+)-(.+)$') { $p = $Matches[1] }
     if ($p.Length -lt 3) { continue }
-    if ($p -match '^(claude|claude-claude-config|OneDrive|Users)$') { continue }
+    if ($p -match '^(claude|claude-home|claude-claude-config|OneDrive|Users)$') { continue }
     [void]$names.Add($p)
   }
 }

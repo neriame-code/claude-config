@@ -23,7 +23,7 @@ disable-model-invocation: true
 
 ### 3. 文書化する
 
-書式は~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。
+書式はC:/dev/claude-home/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」に従う。
 
 ```markdown
 ---
@@ -53,9 +53,9 @@ description: <どんなときにこの手順を開くかが分かる1文>
 
 - 人間(ユーザー)が実行する手順 → プロジェクトの docs/ または指定の場所。
   文書ディレクトリに置いたら、その index.md を更新する
-  (本文は `node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <文書ディレクトリ> --print-index` の出力を使う)
+  (本文は `node C:/dev/claude-home/skills/okf-migrate/scripts/okf-check.mjs <文書ディレクトリ> --print-index` の出力を使う)
 - Claude が繰り返し実行する手順 → スキル化を提案する
-  (汎用なら `~/.claude/skills/`、プロジェクト固有なら `.claude/skills/`)
+  (汎用なら `C:/dev/claude-home/skills/`、プロジェクト固有なら `.claude/skills/`)
 
 ### 5. セルフチェックする
 

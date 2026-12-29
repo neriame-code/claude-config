@@ -38,9 +38,10 @@ $ja = [regex]::Matches($s, '[぀-ヿ一-鿿]').Count
 $en = [regex]::Matches($s, '[A-Za-z]{2,}').Count
 if ($en -lt 5 -or $ja -ge $en) { exit 0 }
 
+$checker = (Join-Path $PSScriptRoot 'plain-talk-check.py') -replace '\\', '/'
 $reason = "最終返答が英語で書かれている。同じ内容を日本語で書き直して返す。" +
   "コード・識別子・ファイルパス・コマンドは原文のままでよい。書き直したことには触れない。" +
   "書き直した文も、出す前に下書きを Bash で " +
-  "python C:/Users/09nis/.claude/hooks/plain-talk-check.py draft の標準入力に渡してチェックし、指摘を直してから出す。"
+  "python $checker draft の標準入力に渡してチェックし、指摘を直してから出す。"
 @{ decision = 'block'; reason = $reason } | ConvertTo-Json -Compress
 exit 0

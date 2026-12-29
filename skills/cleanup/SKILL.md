@@ -22,7 +22,7 @@ description: preferences.md・CLAUDE.md・Skill の description、プロジェ�
 
 | 対象 | 定義 | 中身 |
 |---|---|---|
-| rules | [targets/rules.md](targets/rules.md) | ~/.claude の preferences.md・CLAUDE.md・Skill とエージェントの description |
+| rules | [targets/rules.md](targets/rules.md) | C:/dev/claude-home の preferences.md・CLAUDE.md・Skill とエージェントの description |
 | memory | [targets/memory.md](targets/memory.md) | プロジェクトの memory |
 | directory | [targets/directory.md](targets/directory.md) | プロジェクトのディレクトリ |
 

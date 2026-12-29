@@ -7,7 +7,7 @@ $cmd = $o.tool_input.command
 if (-not $cmd) { exit 0 }
 
 $del = '(^|[\s;&|(])(?<!git\s)(rm\s+(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\b|Remove-Item\b[^;|&\r\n]*-Recurse|(rmdir|rd)\s+/s\b)|rmtree\s*\('
-$safe = '(?i)(AppData[\\/]+Local[\\/]+Temp[\\/]+claude|[\\/]\.claude[\\/]+(work|plans|projects[\\/]+[^\\/\s]+[\\/]+memory)[\\/])'
+$safe = '(?i)(AppData[\\/]+Local[\\/]+Temp[\\/]+claude|[\\/](\.claude|claude-home)[\\/]+(work|plans|projects[\\/]+[^\\/\s]+[\\/]+memory)[\\/])'
 
 function Out-Decision($decision, $reason) {
   $out = @{ hookSpecificOutput = @{ hookEventName = 'PreToolUse'; permissionDecision = $decision; permissionDecisionReason = $reason } }

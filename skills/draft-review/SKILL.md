@@ -30,7 +30,7 @@ agent: general-purpose
 対象ファイルと、原稿の想定読者・投稿先(渡されていれば)を把握する。
 セクション指定があればそこに絞る。
 
-プロジェクトの memory ディレクトリ(`~/.claude/projects/<作業ディレクトリのパスの区切りを - にした名前>/memory/`)に
+プロジェクトの memory ディレクトリ(`C:/dev/claude-home/projects/<作業ディレクトリのパスの区切りを - にした名前>/memory/`)に
 `review-rejections.md` があれば読む。`[draft]` で始まる行が、過去に却下された指摘の記録。
 
 ### 2. 通読して観点別にチェックする

@@ -1,8 +1,4 @@
 {
-  "permissions": {
-    "defaultMode": "auto"
-  },
-  "disableClaudeAiConnectors": true,
   "cleanupPeriodDays": 3650,
   "env": {
     "CLAUDE_CODE_COZY_TEAPOT": "relaxed"
@@ -12,7 +8,11 @@
     "pr": "",
     "sessionUrl": false
   },
-  "model": "opus",
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "model": "claude-opus-5-5",
+  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "sop": "off",
     "doc-probe": "user-invocable-only",
@@ -71,7 +71,7 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\commit-name-guard.ps1"
+              "C:\\dev\\claude-home\\hooks\\commit-name-guard.ps1"
             ],
             "timeout": 10,
             "statusMessage": "commit message check"
@@ -84,7 +84,7 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\guard-recursive-delete.ps1"
+              "C:\\dev\\claude-home\\hooks\\guard-recursive-delete.ps1"
             ],
             "timeout": 10,
             "statusMessage": "recursive delete check"
@@ -104,7 +104,7 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\history-review-notice.ps1"
+              "C:\\dev\\claude-home\\hooks\\history-review-notice.ps1"
             ],
             "timeout": 10
           }
@@ -122,15 +122,15 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\self-check-prompt.ps1"
+              "C:\\dev\\claude-home\\hooks\\self-check-prompt.ps1"
             ],
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "C:\\Users\\09nis\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "command": "C:\\dev\\.uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
             "args": [
-              "C:\\Users\\09nis\\.claude\\hooks\\plain-talk-check.py",
+              "C:\\dev\\claude-home\\hooks\\plain-talk-check.py",
               "prompt"
             ],
             "timeout": 10
@@ -149,15 +149,15 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\japanese-final-reply.ps1"
+              "C:\\dev\\claude-home\\hooks\\japanese-final-reply.ps1"
             ],
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "C:\\Users\\09nis\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "command": "C:\\dev\\.uv\\python\\cpython-3.13-windows-x86_64-none\\python.exe",
             "args": [
-              "C:\\Users\\09nis\\.claude\\hooks\\plain-talk-check.py"
+              "C:\\dev\\claude-home\\hooks\\plain-talk-check.py"
             ],
             "timeout": 60,
             "statusMessage": "plain-talk check"
@@ -177,7 +177,7 @@
               "-ExecutionPolicy",
               "Bypass",
               "-File",
-              "C:\\Users\\09nis\\.claude\\hooks\\preferences-cap.ps1"
+              "C:\\dev\\claude-home\\hooks\\preferences-cap.ps1"
             ],
             "timeout": 10,
             "statusMessage": "preferences length check"
@@ -188,10 +188,10 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "bash C:/Users/09nis/.claude/hooks/statusline.sh"
+    "command": "bash C:/dev/claude-home/hooks/statusline.sh"
   },
-  "language": "japanese",
   "outputStyle": "plain-talk",
+  "language": "japanese",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
@@ -200,5 +200,6 @@
     "claude-opus-5-6": {
       "effortLevel": "high"
     }
-  }
+  },
+  "theme": "dark"
 }

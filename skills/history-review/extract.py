@@ -38,7 +38,7 @@ def one_line(t, n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--days', type=int, default=7)
-    ap.add_argument('--root', default=os.path.expanduser('~/.claude/projects'))
+    ap.add_argument('--root', default=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'projects'))
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=a.days)).isoformat()

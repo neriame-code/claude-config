@@ -1,6 +1,6 @@
 ﻿[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 if ($env:HISTORY_REVIEW_RUN) { exit 0 }
-$dir = Join-Path $env:USERPROFILE '.claude\work\history-review'
+$dir = Join-Path (Split-Path $PSScriptRoot -Parent) 'work\history-review'
 $latest = Get-ChildItem $dir -Filter '20*.md' -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
 if (-not $latest) { exit 0 }
 $seen = Join-Path $dir '.seen'

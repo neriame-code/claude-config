@@ -16,18 +16,18 @@ agent: general-purpose
 
 ## データの場所
 
-- コーパス: `~/.claude/growth/corpus/<プロジェクト>/<セッションID>.md`
+- コーパス: `C:/dev/claude-home/growth/corpus/<プロジェクト>/<セッションID>.md`
   — extract.ps1 が生履歴(JSONL)から人間の発話だけを抽出したもの。
   生履歴が自動クリーンアップで消えてもここは残る。
-- 統計: `~/.claude/growth/stats.md` — Skill/コマンド別の使用回数と最終使用日
-- 成長ログ: `~/.claude/growth/log.md` — 過去の提案と採用/却下の記録
+- 統計: `C:/dev/claude-home/growth/stats.md` — Skill/コマンド別の使用回数と最終使用日
+- 成長ログ: `C:/dev/claude-home/growth/log.md` — 過去の提案と採用/却下の記録
 
 ## ワークフロー
 
 ### 1. 抽出を実行する
 
 ```
-powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-growth\scripts\extract.ps1"
+powershell -ExecutionPolicy Bypass -File "C:\dev\claude-home\skills\self-growth\scripts\extract.ps1"
 ```
 
 差分実行される(処理済みセッションはスキップ)。新規・更新が5件未満だった場合は
@@ -39,9 +39,9 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 
 - `growth/stats.md` — 定量的な使用状況
 - `growth/log.md` — **却下済みの案は理由ごと把握し、再提案しない**(初回は無くてよい)
-- 既存Skillの一覧 — `~/.claude/skills/*/SKILL.md` の frontmatter(name と description)だけを
+- 既存Skillの一覧 — `C:/dev/claude-home/skills/*/SKILL.md` の frontmatter(name と description)だけを
   Grep で集める。本文まで読むのは候補と被りそうなSkillのみ
-- `~/.claude/CLAUDE.md` と `~/.claude/preferences.md` — 既に方針化されている内容を追記候補から除くため
+- `C:/dev/claude-home/CLAUDE.md` と `C:/dev/claude-home/preferences.md` — 既に方針化されている内容を追記候補から除くため
 
 ### 3. コーパスを読んでパターンを発見する
 
@@ -74,7 +74,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\self-g
 ### 却下済みで再提案しなかった案: n件（名前のみ）
 
 ### 採用後の手順（呼び出し元向け）
-- Skill: ~/.claude/skills/<name>/SKILL.md を作る（frontmatter は name + description、本文は日本語で簡潔に）
+- Skill: C:/dev/claude-home/skills/<name>/SKILL.md を作る（frontmatter は name + description、本文は日本語で簡潔に）
 - CLAUDE.md: diff を提示し、承認後に編集
 - preferences.md: CLAUDE.md の「会話から何を残すか」の条件を満たすものだけ。「規則の持ち方」に従い、編集して会話で一行伝え、コミットする
 - プロジェクトの規則: <プロジェクト>/.claude/CLAUDE.md へ。diff を提示し、承認後に編集

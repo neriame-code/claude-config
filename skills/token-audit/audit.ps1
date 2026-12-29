@@ -1,7 +1,7 @@
 ﻿[CmdletBinding()]
 param(
-  [string]$ProjectsRoot = "$env:USERPROFILE\.claude\projects",
-  [string]$SkillsRoot   = "$env:USERPROFILE\.claude\skills",
+  [string]$ProjectsRoot = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'projects'),
+  [string]$SkillsRoot   = (Split-Path $PSScriptRoot -Parent),
   [int]$SinceDays = 0,
   [int]$TopSessions = 15,
   [switch]$Json

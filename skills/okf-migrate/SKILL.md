@@ -5,7 +5,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 
 # okf-migrate
 
-書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、~/.claude/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
+書式の規定（対象、必須キー、type の語彙、リンク、index.md）は、C:/dev/claude-home/docs/knowledge-format.md の「Markdown 文書の書式（OKF）」節が正。この Skill は、既存のファイルをそれに合わせる手順だけを持つ。
 
 ## OKF v0.3 の要点
 
@@ -25,7 +25,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 別々のバンドルとして扱う。
 
 - 文書ディレクトリ（通常は `docs/`）。どれが文書ディレクトリか分からないときは確認する。
-- memory: `~/.claude/projects/<project>/memory/`
+- memory: `C:/dev/claude-home/projects/<project>/memory/`
 
 ## 触らないもの
 
@@ -41,7 +41,7 @@ description: 既存プロジェクトの memory と docs などの知識文書�
 バンドルごとに実行する。
 
 ```
-node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
+node C:/dev/claude-home/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
 ```
 
 - 既定では `type,title,description` を必須として調べる。変えるときは `--require type` のように渡す。
@@ -71,7 +71,7 @@ node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
 
 ### 3. 書き足す
 
-- memory は `node ~/.claude/skills/okf-migrate/scripts/okf-mem.mjs <memory-dir>` で書き足す。
+- memory は `node C:/dev/claude-home/skills/okf-migrate/scripts/okf-mem.mjs <memory-dir>` で書き足す。
   - `metadata.type` をトップレベルの `type` に、MEMORY.md のリンク文字列を `title`（ダブルクォート付き）にして、frontmatter の先頭に足す。改行コードはファイルに合わせる。
   - 出力: `OK` 書き足した / `SKIP` トップレベルに `type` か `title` が既にある / `MISSING` `metadata.type` か MEMORY.md の行が無い / `NOFM` frontmatter が無い。
   - `MISSING` と `NOFM` は手で足す。
@@ -79,7 +79,7 @@ node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root>
 - 既に frontmatter があるファイルでは、既存のキーの値・順序・書き方を変えない。足りないキーをブロックの先頭に足し、再整形はしない。
 - `:` や `#` を含む値、数字・真偽値・日付に見える値は、ダブルクォートで囲む。
 - 文書ディレクトリに `index.md` を作る。
-  - 本文は `node ~/.claude/skills/okf-migrate/scripts/okf-check.mjs <bundle-root> --print-index` の出力を使う（type ごとの見出しと `* [title](path) - description`）。
+  - 本文は `node C:/dev/claude-home/skills/okf-migrate/scripts/okf-check.mjs <bundle-root> --print-index` の出力を使う（type ごとの見出しと `* [title](path) - description`）。
   - frontmatter は `okf_version: "0.3"`、`title`、`description`。
   - 既に `index.md` があれば、frontmatter を保ったまま本文だけ差し替える。
 - memory には `index.md` を作らない。

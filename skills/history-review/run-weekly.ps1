@@ -2,7 +2,7 @@
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-$claudeHome = Join-Path $env:USERPROFILE '.claude'
+$claudeHome = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $outDir = Join-Path $claudeHome 'work\history-review'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 $log = Join-Path $outDir 'run.log'
