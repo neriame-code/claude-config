@@ -40,7 +40,7 @@ foreach ($d in Get-ChildItem $projects -Directory) {
 $hits = @($names | Where-Object { $cmd.Contains($_) })
 if ($hits.Count -eq 0) { exit 0 }
 
-$reason = "~/.claude は公開リポジトリなので、コミットメッセージにプロジェクト名（" + ($hits -join '、') + "）を書かない。" +
+$reason = "C:/dev/claude-home は公開リポジトリなので、コミットメッセージにプロジェクト名（" + ($hits -join '、') + "）を書かない。" +
   "きっかけになった出来事やプロジェクトには触れず、変えた中身だけを書き直してコミットする。"
 $out = @{ hookSpecificOutput = @{ hookEventName = 'PreToolUse'; permissionDecision = 'deny'; permissionDecisionReason = $reason } }
 $out | ConvertTo-Json -Compress -Depth 3

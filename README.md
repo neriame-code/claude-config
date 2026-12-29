@@ -1,6 +1,6 @@
 # claude-config
 
-Claude Code の個人設定（`~/.claude`）です。普段どうやって Claude を使っているかが見られます
+Claude Code の個人設定（`CLAUDE_CONFIG_DIR` で指す設定フォルダ）です。普段どうやって Claude を使っているかが見られます
 
 ## 構成
 

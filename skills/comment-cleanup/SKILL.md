@@ -149,7 +149,7 @@ description: コード内のコメントを扱う唯一の経路。既存コメ�
 
 1. 編集の前に、対象ファイルを scratchpad にコピーする
    (git の HEAD とは比べない。未コミットのコード変更が差分に混ざるため)
-2. 編集の後に `python -I "$HOME/.claude/skills/comment-cleanup/scripts/verify-comment-only.py" <コピー> <対象ファイル>` を実行する
+2. 編集の後に `python -I "C:/dev/claude-home/skills/comment-cleanup/scripts/verify-comment-only.py" <コピー> <対象ファイル>` を実行する
 3. 結果で分ける
    - `OK`(終了コード 0) → 次へ進む
    - `CODE CHANGED`(1) → そのファイルの編集をコピーから戻し、表示された行を報告する。
